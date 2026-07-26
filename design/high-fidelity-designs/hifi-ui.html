@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aurelia Care — High-Fidelity UI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#20281f;
+    --bg:#f6f3ec;
+    --surface:#ffffff;
+    --pine:#2f5d50;
+    --pine-dark:#213f37;
+    --clay:#b5654a;
+    --line:#e1dccb;
+    --muted:#6f7a6a;
+    --font-display:'Fraunces', serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#d8d3c2;font-family:var(--font-body);padding:56px 40px;color:var(--ink);}
+  h1{font-family:var(--font-display);font-size:26px;font-weight:600;margin:0 0 4px;}
+  p.sub{margin:0 0 44px;color:#555;font-size:14px;}
+  .board{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start;}
+  .frame-wrap{display:flex;flex-direction:column;gap:12px;}
+  .frame-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;color:#4a4a44;text-transform:uppercase;}
+  .frame{width:320px;height:660px;background:var(--surface);border-radius:28px;overflow:hidden;box-shadow:0 24px 48px -20px rgba(33,63,55,.35);position:relative;border:6px solid #1a1a1a;}
+  .status-bar{height:24px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-family:var(--font-mono);font-size:10px;color:var(--ink);}
+  .pulse{width:100%;height:14px;opacity:.55;}
+  .content{padding:16px 18px;height:calc(100% - 24px - 66px);overflow:hidden;}
+  .content.noNav{height:calc(100% - 24px);}
+  .nav-bottom{position:absolute;bottom:0;left:0;right:0;height:66px;background:var(--surface);border-top:1px solid var(--line);display:flex;align-items:center;padding:0 8px;}
+  .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:var(--muted);font-weight:500;}
+  .nav-item.active{color:var(--pine);}
+  .nav-dot{width:18px;height:18px;border-radius:6px;background:var(--line);}
+  .nav-item.active .nav-dot{background:var(--pine);}
+
+  .eyebrow{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);margin-bottom:4px;}
+  .h-serif{font-family:var(--font-display);font-weight:600;line-height:1.15;}
+  .btn{border-radius:12px;text-align:center;font-weight:600;font-size:13px;padding:12px 0;}
+  .btn.primary{background:var(--pine);color:#fff;}
+  .btn.ghost{border:1px solid var(--line);color:var(--ink);}
+  .input{border:1px solid var(--line);border-radius:10px;height:44px;display:flex;align-items:center;padding:0 12px;font-size:13px;color:var(--muted);background:#fbfaf6;}
+  .card{background:#fbfaf6;border:1px solid var(--line);border-radius:14px;padding:12px;}
+  .avatar{border-radius:50%;background:linear-gradient(135deg,#c9d8ce,#8fa89a);}
+  .chip{border-radius:999px;border:1px solid var(--line);font-size:11px;padding:6px 12px;font-weight:500;color:var(--ink);}
+  .chip.active{background:var(--pine);color:#fff;border-color:var(--pine);}
+  .divider{height:1px;background:var(--line);margin:14px 0;}
+</style>
+</head>
+<body>
+<h1>Aurelia Care — High-Fidelity UI</h1>
+<p class="sub">6 core screens · warm parchment + pine palette, Fraunces / Inter / IBM Plex Mono</p>
+
+<div class="board">
+
+  <!-- 1: LOGIN -->
+  <div class="frame-wrap">
+    <div class="frame-label">01 · Log in</div>
+    <div class="frame" style="background:var(--pine-dark);">
+      <div class="status-bar" style="color:#fff;"><span>9:41</span><span>●●● 100%</span></div>
+      <div class="content noNav" style="display:flex;flex-direction:column;justify-content:center;color:#fff;">
+        <div class="eyebrow" style="color:#d7c9a8;">Aurelia Care</div>
+        <div class="h-serif" style="font-size:26px;color:#fff;margin-bottom:6px;">Considered<br>healthcare.</div>
+        <div style="font-size:12px;color:#cfd8d0;margin-bottom:28px;">On your schedule, in a quiet room.</div>
+
+        <div style="background:#fff;border-radius:14px;padding:16px;color:var(--ink);">
+          <div style="font-size:10px;font-weight:600;color:var(--muted);margin-bottom:4px;">EMAIL</div>
+          <div class="input" style="margin-bottom:12px;">you@email.com</div>
+          <div style="font-size:10px;font-weight:600;color:var(--muted);margin-bottom:4px;">PASSWORD</div>
+          <div class="input" style="margin-bottom:16px;">••••••••••</div>
+          <div class="btn primary">Log in</div>
+          <div style="text-align:center;font-size:11px;color:var(--muted);margin-top:14px;">New here? <span style="color:var(--pine);font-weight:600;">Create an account</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2: HOME -->
+  <div class="frame-wrap">
+    <div class="frame-label">02 · Home</div>
+    <div class="frame">
+      <div class="status-bar"><span>9:41</span><span>●●● 100%</span></div>
+      <div class="content">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <div>
+            <div style="font-size:11px;color:var(--muted);">Good morning</div>
+            <div class="h-serif" style="font-size:18px;">Aline U.</div>
+          </div>
+          <div class="avatar" style="width:38px;height:38px;"></div>
+        </div>
+        <div class="input" style="margin-bottom:16px;">🔍  Search doctors, specialties…</div>
+
+        <div style="display:flex;gap:8px;margin-bottom:18px;overflow:hidden;">
+          <div class="chip active">Cardiology</div>
+          <div class="chip">Pediatrics</div>
+          <div class="chip">Mental health</div>
+        </div>
+
+        <div class="eyebrow">Upcoming</div>
+        <div class="card" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:600;font-size:13px;">Dr. Amara Okonjo</div>
+            <div style="font-size:11px;color:var(--muted);">Wed, 29 Jul · 13:45 · In clinic</div>
+          </div>
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--clay);"></div>
+        </div>
+
+        <div class="eyebrow">Recommended for you</div>
+        <div class="card" style="display:flex;gap:10px;align-items:center;margin-bottom:8px;">
+          <div class="avatar" style="width:42px;height:42px;flex-shrink:0;"></div>
+          <div style="flex:1;">
+            <div style="font-weight:600;font-size:12px;">Dr. Amara Okonjo</div>
+            <div style="font-size:11px;color:var(--muted);">Cardiology · 12 yrs</div>
+          </div>
+        </div>
+        <div class="card" style="display:flex;gap:10px;align-items:center;">
+          <div class="avatar" style="width:42px;height:42px;flex-shrink:0;"></div>
+          <div style="flex:1;">
+            <div style="font-weight:600;font-size:12px;">Dr. Jean Habimana</div>
+            <div style="font-size:11px;color:var(--muted);">Pediatrics · 8 yrs</div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-bottom">
+        <div class="nav-item active"><div class="nav-dot"></div>Home</div>
+        <div class="nav-item"><div class="nav-dot"></div>Doctors</div>
+        <div class="nav-item"><div class="nav-dot"></div>Book</div>
+        <div class="nav-item"><div class="nav-dot"></div>Visits</div>
+        <div class="nav-item"><div class="nav-dot"></div>Profile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3: FIND DOCTORS -->
+  <div class="frame-wrap">
+    <div class="frame-label">03 · Find doctors</div>
+    <div class="frame">
+      <div class="status-bar"><span>9:41</span><span>●●● 100%</span></div>
+      <div class="content">
+        <div class="h-serif" style="font-size:19px;margin-bottom:12px;">Find a doctor</div>
+        <div class="input" style="margin-bottom:12px;">🔍  Cardiology</div>
+        <div style="display:flex;gap:8px;margin-bottom:16px;">
+          <div class="chip active">All</div><div class="chip">In clinic</div><div class="chip">Video</div>
+        </div>
+
+        <div class="card" style="display:flex;gap:10px;margin-bottom:10px;">
+          <div class="avatar" style="width:52px;height:52px;flex-shrink:0;"></div>
+          <div style="flex:1;">
+            <div style="font-weight:600;font-size:13px;">Dr. Amara Okonjo</div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Cardiology · 12 yrs · ★ 4.9</div>
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--pine);">Next: Today, 15:15</div>
+          </div>
+        </div>
+        <div class="card" style="display:flex;gap:10px;margin-bottom:10px;">
+          <div class="avatar" style="width:52px;height:52px;flex-shrink:0;"></div>
+          <div style="flex:1;">
+            <div style="font-weight:600;font-size:13px;">Dr. Peter Nkusi</div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Cardiology · 6 yrs · ★ 4.7</div>
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--pine);">Next: Tue, 09:00</div>
+          </div>
+        </div>
+        <div class="card" style="display:flex;gap:10px;">
+          <div class="avatar" style="width:52px;height:52px;flex-shrink:0;"></div>
+          <div style="flex:1;">
+            <div style="font-weight:600;font-size:13px;">Dr. Grace Mugisha</div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Cardiology · 15 yrs · ★ 5.0</div>
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--pine);">Next: Wed, 11:00</div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-bottom">
+        <div class="nav-item"><div class="nav-dot"></div>Home</div>
+        <div class="nav-item active"><div class="nav-dot"></div>Doctors</div>
+        <div class="nav-item"><div class="nav-dot"></div>Book</div>
+        <div class="nav-item"><div class="nav-dot"></div>Visits</div>
+        <div class="nav-item"><div class="nav-dot"></div>Profile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4: BOOK / TIME SELECT -->
+  <div class="frame-wrap">
+    <div class="frame-label">04 · Book appointment</div>
+    <div class="frame">
+      <div class="status-bar"><span>9:41</span><span>●●● 100%</span></div>
+      <div class="content noNav">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="font-size:16px;">←</div>
+          <div style="font-weight:600;font-size:13px;">Step 2 of 4 · Time</div>
+        </div>
+        <div style="display:flex;gap:5px;margin-bottom:20px;">
+          <div style="flex:1;height:4px;border-radius:2px;background:var(--pine);"></div>
+          <div style="flex:1;height:4px;border-radius:2px;background:var(--pine);"></div>
+          <div style="flex:1;height:4px;border-radius:2px;background:var(--line);"></div>
+          <div style="flex:1;height:4px;border-radius:2px;background:var(--line);"></div>
+        </div>
+
+        <div class="eyebrow">When suits you?</div>
+        <div style="display:flex;gap:6px;margin-bottom:16px;overflow:hidden;">
+          <div class="card" style="width:38px;padding:8px 0;text-align:center;background:var(--pine);color:#fff;border-color:var(--pine);"><div style="font-size:9px;">Wed</div><div style="font-weight:700;font-size:13px;">29</div></div>
+          <div class="card" style="width:38px;padding:8px 0;text-align:center;"><div style="font-size:9px;color:var(--muted);">Thu</div><div style="font-weight:700;font-size:13px;">30</div></div>
+          <div class="card" style="width:38px;padding:8px 0;text-align:center;"><div style="font-size:9px;color:var(--muted);">Fri</div><div style="font-weight:700;font-size:13px;">31</div></div>
+          <div class="card" style="width:38px;padding:8px 0;text-align:center;"><div style="font-size:9px;color:var(--muted);">Sat</div><div style="font-weight:700;font-size:13px;">1</div></div>
+        </div>
+
+        <div class="eyebrow">Available times</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px;font-family:var(--font-mono);font-size:11px;">
+          <div class="chip" style="text-align:center;">9:00</div>
+          <div class="chip active" style="text-align:center;">13:45</div>
+          <div class="chip" style="text-align:center;">15:15</div>
+          <div class="chip" style="text-align:center;">16:00</div>
+          <div class="chip" style="text-align:center;">16:30</div>
+          <div class="chip" style="text-align:center;">17:20</div>
+        </div>
+
+        <div class="btn primary">Continue</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5: CONFIRMATION -->
+  <div class="frame-wrap">
+    <div class="frame-label">05 · Confirm booking</div>
+    <div class="frame">
+      <div class="status-bar"><span>9:41</span><span>●●● 100%</span></div>
+      <div class="content noNav">
+        <div style="font-weight:600;font-size:13px;margin-bottom:16px;">← Confirm your visit</div>
+
+        <div class="card" style="display:flex;gap:10px;margin-bottom:16px;">
+          <div class="avatar" style="width:52px;height:52px;flex-shrink:0;"></div>
+          <div>
+            <div style="font-weight:600;font-size:13px;">Dr. Amara Okonjo</div>
+            <div style="font-size:11px;color:var(--muted);">Cardiology · 12 yrs</div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;font-size:12px;padding:8px 0;border-bottom:1px solid var(--line);"><span style="color:var(--muted);">Date</span><span style="font-weight:600;">Wed, 29 Jul</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;padding:8px 0;border-bottom:1px solid var(--line);"><span style="color:var(--muted);">Time</span><span style="font-weight:600;">13:45</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;padding:8px 0;border-bottom:1px solid var(--line);"><span style="color:var(--muted);">Type</span><span style="font-weight:600;">In clinic</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;padding:8px 0;border-bottom:1px solid var(--line);"><span style="color:var(--muted);">Location</span><span style="font-weight:600;">Aurelia · Kimihurura</span></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0;">
+          <span class="h-serif" style="font-size:15px;">Consultation</span>
+          <span class="h-serif" style="font-size:20px;color:var(--pine);">$45</span>
+        </div>
+        <div style="font-size:10px;color:var(--muted);margin-bottom:16px;">Covered by most insurance plans.</div>
+
+        <div class="btn primary">Confirm booking</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6: PROFILE / VISITS -->
+  <div class="frame-wrap">
+    <div class="frame-label">06 · Profile & visits</div>
+    <div class="frame">
+      <div class="status-bar"><span>9:41</span><span>●●● 100%</span></div>
+      <div class="content">
+        <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:18px;">
+          <div class="avatar" style="width:64px;height:64px;margin-bottom:10px;"></div>
+          <div class="h-serif" style="font-size:16px;">Aline Uwase</div>
+          <div style="font-size:11px;color:var(--muted);">aline.uwase@email.com</div>
+        </div>
+
+        <div class="eyebrow">Upcoming</div>
+        <div class="card" style="margin-bottom:14px;">
+          <div style="font-weight:600;font-size:12px;">Dr. Amara Okonjo</div>
+          <div style="font-size:11px;color:var(--muted);">Wed, 29 Jul · 13:45 · In clinic</div>
+        </div>
+
+        <div class="eyebrow">Past visits</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);">
+          <div style="font-size:12px;font-weight:500;">Dr. Grace Mugisha</div>
+          <div style="font-size:10px;color:var(--muted);">12 Jun</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:16px;">
+          <div style="font-size:12px;font-weight:500;">Dr. Jean Habimana</div>
+          <div style="font-size:10px;color:var(--muted);">3 May</div>
+        </div>
+
+        <div class="eyebrow">Settings</div>
+        <div class="btn ghost" style="margin-bottom:8px;text-align:left;padding-left:14px;">Notifications</div>
+        <div class="btn ghost" style="margin-bottom:8px;text-align:left;padding-left:14px;">Payment methods</div>
+        <div class="btn ghost" style="text-align:left;padding-left:14px;">Log out</div>
+      </div>
+      <div class="nav-bottom">
+        <div class="nav-item"><div class="nav-dot"></div>Home</div>
+        <div class="nav-item"><div class="nav-dot"></div>Doctors</div>
+        <div class="nav-item"><div class="nav-dot"></div>Book</div>
+        <div class="nav-item"><div class="nav-dot"></div>Visits</div>
+        <div class="nav-item active"><div class="nav-dot"></div>Profile</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

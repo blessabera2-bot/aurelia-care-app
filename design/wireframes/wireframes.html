@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aurelia Care — Low-Fidelity Wireframes</title>
+<style>
+  :root{
+    --ink:#2b2b2b; --line:#8a8a8a; --line-lt:#c9c9c9; --panel:#f4f4f2; --paper:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Courier New',monospace;background:#e9e9e4;padding:48px 32px;color:var(--ink);}
+  h1{font-size:20px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px;}
+  p.sub{margin:0 0 40px;color:#666;font-size:13px;}
+  .board{display:flex;gap:36px;flex-wrap:wrap;align-items:flex-start;}
+  .frame-wrap{display:flex;flex-direction:column;gap:10px;}
+  .frame-label{font-size:12px;letter-spacing:.05em;color:#555;}
+  .frame{width:300px;height:600px;background:var(--paper);border:2px solid var(--ink);position:relative;overflow:hidden;}
+  .box{border:1.5px dashed var(--line);}
+  .box.solid{border:1.5px solid var(--ink);}
+  .placeholder-x{background:repeating-linear-gradient(45deg,transparent,transparent 6px,var(--line-lt) 6px,var(--line-lt) 7px);}
+  .lbl{font-size:9px;color:#777;position:absolute;top:3px;left:5px;text-transform:uppercase;letter-spacing:.04em;}
+  .txt-line{height:6px;background:var(--line-lt);margin:4px 0;}
+  .status-bar{height:20px;border-bottom:1.5px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 8px;font-size:9px;}
+  .nav-bottom{position:absolute;bottom:0;left:0;right:0;height:52px;border-top:1.5px solid var(--ink);display:flex;}
+  .nav-item{flex:1;border-right:1px solid var(--line-lt);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;gap:4px;}
+  .nav-item:last-child{border-right:none;}
+  .nav-dot{width:14px;height:14px;border:1.5px solid var(--ink);border-radius:3px;}
+  .btn{border:1.5px solid var(--ink);text-align:center;font-size:10px;padding:8px 0;letter-spacing:.03em;}
+  .btn.primary{background:var(--ink);color:#fff;}
+  .input{border:1.5px solid var(--ink);height:32px;display:flex;align-items:center;padding:0 8px;font-size:9px;color:#777;}
+</style>
+</head>
+<body>
+<h1>Aurelia Care — Low-Fidelity Wireframes</h1>
+<p class="sub">Structural layout pass · 4 core screens · grayscale, placeholders only — for Figma tracing</p>
+
+<div class="board">
+
+  <!-- SCREEN 1: LOGIN / REGISTER -->
+  <div class="frame-wrap">
+    <div class="frame-label">01 · Login / Register</div>
+    <div class="frame">
+      <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+      <div style="padding:24px 20px;">
+        <div class="box placeholder-x" style="width:56px;height:56px;margin:8px auto 16px;"></div>
+        <div class="txt-line" style="width:60%;height:14px;margin:0 auto 6px;"></div>
+        <div class="txt-line" style="width:80%;margin:0 auto 24px;"></div>
+
+        <div class="lbl" style="position:static;">Email</div>
+        <div class="input" style="margin:4px 0 14px;">user@email.com</div>
+
+        <div class="lbl" style="position:static;">Password</div>
+        <div class="input" style="margin:4px 0 20px;">••••••••</div>
+
+        <div class="btn primary">LOG IN</div>
+        <div class="txt-line" style="width:40%;margin:16px auto 16px;"></div>
+
+        <div class="btn" style="margin-bottom:10px;">CONTINUE WITH GOOGLE</div>
+        <div class="btn">CONTINUE WITH APPLE</div>
+
+        <div class="txt-line" style="width:70%;margin:24px auto 0;height:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: HOME / DASHBOARD -->
+  <div class="frame-wrap">
+    <div class="frame-label">02 · Home / Dashboard</div>
+    <div class="frame">
+      <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+      <div style="padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <div class="txt-line" style="width:100px;height:12px;"></div>
+          <div class="box" style="width:28px;height:28px;border-radius:50%;"></div>
+        </div>
+        <div class="input" style="margin-bottom:14px;">Search doctors, specialties...</div>
+
+        <div class="lbl" style="position:static;margin-bottom:6px;">Specialties</div>
+        <div style="display:flex;gap:8px;margin-bottom:16px;">
+          <div class="box" style="flex:1;height:40px;"></div>
+          <div class="box" style="flex:1;height:40px;"></div>
+          <div class="box" style="flex:1;height:40px;"></div>
+          <div class="box" style="flex:1;height:40px;"></div>
+        </div>
+
+        <div class="lbl" style="position:static;margin-bottom:6px;">Upcoming appointment</div>
+        <div class="box solid" style="height:70px;padding:8px;margin-bottom:16px;">
+          <div class="txt-line" style="width:60%;"></div>
+          <div class="txt-line" style="width:40%;"></div>
+        </div>
+
+        <div class="lbl" style="position:static;margin-bottom:6px;">Recommended doctors</div>
+        <div class="box" style="height:64px;margin-bottom:8px;display:flex;gap:8px;padding:8px;align-items:center;">
+          <div class="box placeholder-x" style="width:44px;height:44px;flex-shrink:0;"></div>
+          <div style="flex:1;"><div class="txt-line" style="width:70%;"></div><div class="txt-line" style="width:50%;"></div></div>
+        </div>
+        <div class="box" style="height:64px;display:flex;gap:8px;padding:8px;align-items:center;">
+          <div class="box placeholder-x" style="width:44px;height:44px;flex-shrink:0;"></div>
+          <div style="flex:1;"><div class="txt-line" style="width:70%;"></div><div class="txt-line" style="width:50%;"></div></div>
+        </div>
+      </div>
+      <div class="nav-bottom">
+        <div class="nav-item"><div class="nav-dot"></div>Home</div>
+        <div class="nav-item"><div class="nav-dot"></div>Doctors</div>
+        <div class="nav-item"><div class="nav-dot"></div>Book</div>
+        <div class="nav-item"><div class="nav-dot"></div>Visits</div>
+        <div class="nav-item"><div class="nav-dot"></div>Profile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: BOOK / TIME SELECT -->
+  <div class="frame-wrap">
+    <div class="frame-label">03 · Book Appointment</div>
+    <div class="frame">
+      <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+      <div style="padding:16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+          <div class="box" style="width:20px;height:20px;"></div>
+          <div class="txt-line" style="width:120px;height:12px;"></div>
+        </div>
+
+        <div style="display:flex;gap:6px;margin-bottom:6px;">
+          <div class="box" style="flex:1;height:10px;background:var(--ink);"></div>
+          <div class="box" style="flex:1;height:10px;background:var(--ink);"></div>
+          <div class="box" style="flex:1;height:10px;"></div>
+          <div class="box" style="flex:1;height:10px;"></div>
+        </div>
+        <div class="txt-line" style="width:50%;height:8px;margin-bottom:16px;"></div>
+
+        <div class="lbl" style="position:static;margin-bottom:6px;">Select date</div>
+        <div style="display:flex;gap:6px;margin-bottom:16px;overflow:hidden;">
+          <div class="box solid" style="width:38px;height:48px;"></div>
+          <div class="box" style="width:38px;height:48px;"></div>
+          <div class="box" style="width:38px;height:48px;"></div>
+          <div class="box" style="width:38px;height:48px;"></div>
+          <div class="box" style="width:38px;height:48px;"></div>
+        </div>
+
+        <div class="lbl" style="position:static;margin-bottom:6px;">In clinic / Video</div>
+        <div style="display:flex;gap:8px;margin-bottom:16px;">
+          <div class="box solid" style="flex:1;height:32px;"></div>
+          <div class="box" style="flex:1;height:32px;"></div>
+        </div>
+
+        <div class="lbl" style="position:static;margin-bottom:6px;">Available times</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px;">
+          <div class="box" style="height:28px;"></div><div class="box solid" style="height:28px;"></div><div class="box" style="height:28px;"></div>
+          <div class="box" style="height:28px;"></div><div class="box" style="height:28px;"></div><div class="box" style="height:28px;"></div>
+        </div>
+
+        <div class="btn primary">CONTINUE</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: PROFILE / APPOINTMENTS -->
+  <div class="frame-wrap">
+    <div class="frame-label">04 · Profile / Appointments</div>
+    <div class="frame">
+      <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+      <div style="padding:16px;">
+        <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:16px;">
+          <div class="box" style="width:64px;height:64px;border-radius:50%;margin-bottom:8px;"></div>
+          <div class="txt-line" style="width:100px;height:12px;"></div>
+          <div class="txt-line" style="width:70px;"></div>
+        </div>
+
+        <div class="lbl" style="position:static;margin-bottom:6px;">Upcoming</div>
+        <div class="box solid" style="height:56px;padding:8px;margin-bottom:8px;">
+          <div class="txt-line" style="width:60%;"></div><div class="txt-line" style="width:40%;"></div>
+        </div>
+
+        <div class="lbl" style="position:static;margin-bottom:6px;">Past visits</div>
+        <div class="box" style="height:44px;padding:8px;margin-bottom:6px;">
+          <div class="txt-line" style="width:55%;"></div>
+        </div>
+        <div class="box" style="height:44px;padding:8px;margin-bottom:16px;">
+          <div class="txt-line" style="width:55%;"></div>
+        </div>
+
+        <div class="lbl" style="position:static;margin-bottom:6px;">Settings</div>
+        <div class="box" style="height:32px;margin-bottom:6px;"></div>
+        <div class="box" style="height:32px;margin-bottom:6px;"></div>
+        <div class="box" style="height:32px;"></div>
+      </div>
+      <div class="nav-bottom">
+        <div class="nav-item"><div class="nav-dot"></div>Home</div>
+        <div class="nav-item"><div class="nav-dot"></div>Doctors</div>
+        <div class="nav-item"><div class="nav-dot"></div>Book</div>
+        <div class="nav-item"><div class="nav-dot"></div>Visits</div>
+        <div class="nav-item" style="border-top:1.5px solid var(--ink);"><div class="nav-dot" style="background:var(--ink);"></div>Profile</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
